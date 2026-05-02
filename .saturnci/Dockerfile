@@ -9,7 +9,7 @@
 # Use ruby:4.0.1-slim as the base image. This provides a pre-built Linux
 # environment with Ruby already installed. The "slim" version contains only
 # essential packages, making it smaller and faster to download.
-FROM ruby:3.3.5-slim
+FROM ruby:4.0.1-slim
 
 # Set /app as the working directory. All subsequent commands will run from here.
 WORKDIR /app
@@ -30,6 +30,9 @@ RUN apt-get update && apt-get install -y \
 
     # Install version control system for dependency management.
     git \
+
+    # Install libyaml headers required to build the psych gem on Ruby 3.2+.
+    libyaml-dev \
 
     # Clean up package cache to reduce image size.
     && rm -rf /var/lib/apt/lists/*
